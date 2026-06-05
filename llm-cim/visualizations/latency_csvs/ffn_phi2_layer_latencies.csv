@@ -1,0 +1,3 @@
+subfolder,model,layer,layer_type,entire_latency_ns,total_latency_ns,layer_latency_ns,buffer_latency_ns,computing_latency_ns,digital_latency_ns,intra_tile_latency_ns,inter_tile_latency_ns
+ffn,phi2,1,fc,703560.7002969434,75136.34314688,72576.34314688004,6400.0,453.12041088,163.972736,3.25,68116.0
+ffn,phi2,2,fc,703560.7002969434,15342.743146880002,12782.743146879948,6400.0,453.12041088,163.972736,3.25,8322.400000000001

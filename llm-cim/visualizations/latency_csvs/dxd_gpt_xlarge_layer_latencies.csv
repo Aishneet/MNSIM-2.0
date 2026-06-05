@@ -1,0 +1,2 @@
+subfolder,model,layer,layer_type,entire_latency_ns,total_latency_ns,layer_latency_ns,buffer_latency_ns,computing_latency_ns,digital_latency_ns,intra_tile_latency_ns,inter_tile_latency_ns
+dxd,gpt_xlarge,1,fc,386951.1518988855,10815.14314688,8255.14314688003,6400.0,453.12041088,163.972736,3.25,3794.8

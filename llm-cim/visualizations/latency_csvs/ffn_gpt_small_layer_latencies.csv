@@ -1,0 +1,3 @@
+subfolder,model,layer,layer_type,entire_latency_ns,total_latency_ns,layer_latency_ns,buffer_latency_ns,computing_latency_ns,digital_latency_ns,intra_tile_latency_ns,inter_tile_latency_ns
+ffn,gpt_small,1,fc,202585.17049471792,15730.34314688,13170.343146880012,6400.0,453.12041088,163.972736,3.25,8710.0
+ffn,gpt_small,2,fc,202585.17049471792,10815.14314688,8255.14314688,6400.0,453.12041088,163.972736,3.25,3794.8

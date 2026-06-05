@@ -1,0 +1,158 @@
+Hardware description file location: /home/aishneet/Projects/MNSIM-2.0/SimConfig.ini
+Software model file location: None
+Whether perform hardware simulation: True
+Whether perform accuracy simulation: False
+Whether consider SAFs: False
+Whether consider variations: False
+Quantization range: dynamic range (depends on the data distribution)
+run on device cpu
+weight bit 2
+Total crossbar number: 201
+========================Latency Results=================================
+ 
+Layer 0  type: conv
+Occupancy: 1.0
+total latency: 329580.8070016
+layer latency: 303980.80700159277
+Buffer latency of layer 0 : 102400 ( 31.07 %)
+     read buffer latency of layer 0 : 51200 ( 15.53 %)
+     write buffer latency of layer 0 : 51200 ( 15.53 %)
+Computing latency of layer 0 : 144998.53148160008 ( 43.99 %)
+     DAC latency of layer 0 : 30720.0 ( 9.32 %)
+     ADC latency of layer 0 : 81920.0 ( 24.86 %)
+     xbar latency of layer 0 : 32358.53148160031 ( 9.82 %)
+Digital part latency of layer 0 : 52471.2755199993 ( 15.92 %)
+     iReg latency of layer 0 : 23040.0 ( 6.99 %)
+     oReg latency of layer 0 : 2560.0 ( 0.78 %)
+     input demux latency of layer 0 : 5720.678400000011 ( 1.74 %)
+     output mux latency of layer 0 : 670.5971200000099 ( 0.20 %)
+     shiftreg latency of layer 0 : 20480.0 ( 6.21 %)
+     adder latency of layer 0 : 0.0 ( 0.00 %)
+     Jointmodule latency of layer 0 : 0.0 ( 0.00 %)
+Pooling module latency of layer 0 : 0 ( 0.00 %)
+Intra tile communication latency of layer 0 : 15.0 ( 0.00 %)
+Inter tile communication latency of layer 0 : 29696.00000000063 ( 9.01 %)
+     One layer merge latency of layer 0 : 25600.0 ( 7.77 %)
+     Inter tile transfer latency of layer 0 : 4095.999999999904 ( 1.24 %)
+----------------------------------------------
+Layer 1  type: fc
+Occupancy: 1.0
+total latency: 25974.34314688
+layer latency: 23414.343146879983
+Buffer latency of layer 1 : 6400 ( 24.64 %)
+     read buffer latency of layer 1 : 3200 ( 12.32 %)
+     write buffer latency of layer 1 : 3200 ( 12.32 %)
+Computing latency of layer 1 : 453.12041088 ( 1.74 %)
+     DAC latency of layer 1 : 96.0 ( 0.37 %)
+     ADC latency of layer 1 : 256.0 ( 0.99 %)
+     xbar latency of layer 1 : 101.12041088000001 ( 0.39 %)
+Digital part latency of layer 1 : 163.972736 ( 0.63 %)
+     iReg latency of layer 1 : 72.0 ( 0.28 %)
+     oReg latency of layer 1 : 4.0 ( 0.02 %)
+     input demux latency of layer 1 : 17.87712 ( 0.07 %)
+     output mux latency of layer 1 : 2.095616 ( 0.01 %)
+     shiftreg latency of layer 1 : 64.0 ( 0.25 %)
+     adder latency of layer 1 : 0.0 ( 0.00 %)
+     Jointmodule latency of layer 1 : 4.0 ( 0.02 %)
+Pooling module latency of layer 1 : 0 ( 0.00 %)
+Intra tile communication latency of layer 1 : 3.25 ( 0.01 %)
+Inter tile communication latency of layer 1 : 18954.0 ( 72.97 %)
+     One layer merge latency of layer 1 : 4618.0 ( 17.78 %)
+     Inter tile transfer latency of layer 1 : 14336.0 ( 55.19 %)
+----------------------------------------------
+Layer 2  type: fc
+Occupancy: 1.0
+total latency: 12461.543146880002
+layer latency: 9901.543146879994
+Buffer latency of layer 2 : 6400 ( 51.36 %)
+     read buffer latency of layer 2 : 3200 ( 25.68 %)
+     write buffer latency of layer 2 : 3200 ( 25.68 %)
+Computing latency of layer 2 : 453.12041088 ( 3.64 %)
+     DAC latency of layer 2 : 96.0 ( 0.77 %)
+     ADC latency of layer 2 : 256.0 ( 2.05 %)
+     xbar latency of layer 2 : 101.12041088000001 ( 0.81 %)
+Digital part latency of layer 2 : 163.972736 ( 1.32 %)
+     iReg latency of layer 2 : 72.0 ( 0.58 %)
+     oReg latency of layer 2 : 4.0 ( 0.03 %)
+     input demux latency of layer 2 : 17.87712 ( 0.14 %)
+     output mux latency of layer 2 : 2.095616 ( 0.02 %)
+     shiftreg latency of layer 2 : 64.0 ( 0.51 %)
+     adder latency of layer 2 : 0.0 ( 0.00 %)
+     Jointmodule latency of layer 2 : 4.0 ( 0.03 %)
+Pooling module latency of layer 2 : 0 ( 0.00 %)
+Intra tile communication latency of layer 2 : 3.25 ( 0.03 %)
+Inter tile communication latency of layer 2 : 5441.200000000001 ( 43.66 %)
+     One layer merge latency of layer 2 : 5441.200000000001 ( 43.66 %)
+     Inter tile transfer latency of layer 2 : 0.0 ( 0.00 %)
+----------------------------------------------
+Entire latency: 337296.69329535274 ns
+========================Area Results=================================
+Hardware area: 220207703.94623792 um^2
+		crossbar area: 158618910.72 um^2
+		DAC area: 4334.592000000001 um^2
+		ADC area: 43084800.0 um^2
+		Buffer area: 10347976.5 um^2
+		Pooling area: 4687774.9662 um^2
+		Other digital part area: 3463907.1680378704 um^2
+			|---adder area: 0.0 um^2
+			|---output-shift-reg area: 37079.04 um^2
+			|---input-reg area: 17841.696113609465 um^2
+			|---output-reg area: 17841.696113609465 um^2
+			|---input_demux area: 35303.424 um^2
+			|---output_mux area: 35303.424 um^2
+			|---joint_module area: 3320537.8878106503 um^2
+Layer 0 :
+     Hardware area: 4317798.1165929 um^2
+Layer 1 :
+     Hardware area: 107944952.9148225 um^2
+Layer 2 :
+     Hardware area: 107944952.9148225 um^2
+========================Power Results=================================
+Hardware power: 36.07725697929651 W
+		crossbar power: 0.49648438987875 W
+		DAC power: 0.0998439 W
+		ADC power: 32.25726 W
+		Buffer power: 0.7681302720000001 W
+			|---read buffer power: 0.348995556 W
+			|---write buffer power: 0.41913471599999996 W
+		Pooling power: 0 W
+		Other digital part power: 2.4555384174177517 W
+			|---adder power: 0.0 W
+			|---output-shift-reg power: 0.02073681 W
+			|---input-reg power: 0.00023068167337278103 W
+			|---output-reg power: 0.00023068167337278103 W
+			|---input_demux power: 0.0024576959999999997 W
+			|---output_mux power: 0.0024576959999999997 W
+			|---joint_module power: 2.4294248520710062 W
+Layer 0 :
+     Hardware power: 0.007361229900051775 W
+Layer 1 :
+     Hardware power: 18.034947874698226 W
+Layer 2 :
+     Hardware power: 18.034947874698226 W
+========================Energy Results=================================
+Hardware energy: 11182.43235433221 nJ
+		crossbar energy: 50.205927370454916 nJ
+		DAC energy: 9.704448 nJ
+		ADC energy: 8360.7552 nJ
+		Buffer energy: 2750.6379263999997 nJ
+			|---read buffer energy: 1249.7364671999999 nJ
+			|---write buffer energy: 1500.9014591999999 nJ
+		Pooling energy: 0 nJ
+		Other digital part energy: 11.128852561757132 nJ
+			|---adder energy: 0.0 nJ
+			|---output-shift-reg energy: 1.3436928 nJ
+			|---input-reg energy: 0.016816037112426033 nJ
+			|---input_demux energy: 0.044483995238400006 nJ
+			|---output_mux energy: 0.005214563205120001 nJ
+			|---joint_module energy: 9.717699408284025 nJ
+		NoC part energy: 0 nJ
+Layer 0 :
+     Hardware energy: 415.48679313583705 nJ
+Layer 1 :
+     Hardware energy: 5383.472780598187 nJ
+Layer 2 :
+     Hardware energy: 5383.472780598187 nJ
+Mapping time: 0.25810837745666504
+Hardware modeling time: 0.032424211502075195
+Total simulation time: 0.29053258895874023
