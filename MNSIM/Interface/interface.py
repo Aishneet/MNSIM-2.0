@@ -12,12 +12,17 @@ import torch
 
 
 class TrainTestInterface(object):
-    def __init__(self, network_module, dataset_module, SimConfig_path, weights_file = None, device = None, extra_define = None):
+    def __init__(self, network_module, dataset_module, SimConfig_path,b,d,dff, weights_file = None, device = None, extra_define = None):
         # network_module: e.g., 'lenet'
         # dataset_module: e.g., 'cifar10'
         # weights_file: e.g., './zoo/cifar10_lenet_train_params.pth'
         # load net, dataset, and weights
         # device: GPU device or CPU
+        weights_file=None
+        self.d=d
+        self.dff=dff
+        self.b=b
+     
         self.network_module = network_module
         self.dataset_module = dataset_module
         self.weights_file = weights_file
@@ -70,7 +75,6 @@ class TrainTestInterface(object):
         }
         self.input_bit = DAC_precision_dict[DAC_choice]
         self.ADC_quantize_bit = ADC_precision_dict[ADC_choice]
-        
         self.hardware_config['input_bit'] = self.input_bit
         self.hardware_config['ADC_quantize_bit'] = self.ADC_quantize_bit
         # group num
@@ -88,8 +92,6 @@ class TrainTestInterface(object):
             num_classes = 10
         elif dataset_module.endswith('cifar100'):
             num_classes = 100
-        elif dataset_module.endswith('Imagenet'):
-            num_classes = 1000
         else:
             assert 0, f'unknown dataset'
             # add num_classes manually when introducing new datasets
@@ -97,13 +99,11 @@ class TrainTestInterface(object):
             self.hardware_config['input_bit'] = extra_define['dac_res']
             self.hardware_config['ADC_quantize_bit'] = extra_define['adc_res']
             self.hardware_config['xbar_size'] = extra_define['xbar_size']
-        self.net = import_module('MNSIM.Interface.network').get_net(self.hardware_config, cate = self.network_module, num_classes = num_classes)
+        self.net = import_module('MNSIM.Interface.network').get_net(b,d,dff,self.hardware_config, cate = self.network_module,num_classes = num_classes)
         if weights_file is not None:
             print(f'load weights from {weights_file}')
             # load weights and split weights according to HW parameters
-            #linqiushi modified
             self.net.load_change_weights(torch.load(weights_file, map_location=self.device))
-            #linqiushi above
     def origin_evaluate(self, method = 'SINGLE_FIX_TEST', adc_action = 'SCALE'):
         if self.test_loader == None:
             self.test_loader = import_module(self.dataset_module).get_dataloader()[1]
@@ -117,15 +117,11 @@ class TrainTestInterface(object):
                     break
                 images = images.to(self.device)
                 test_total += labels.size(0)
-                
                 outputs = self.net(images, method, adc_action)
-               
                 # predicted
                 labels = labels.to(self.device)
                 _, predicted = torch.max(outputs, 1)
-                
                 test_correct += (predicted == labels).sum().item()
-                
         return test_correct / test_total
     def get_net_bits(self):
         net_bit_weights = self.net.get_weights()
@@ -147,9 +143,7 @@ class TrainTestInterface(object):
                 # predicted
                 labels = labels.to(self.device)
                 _, predicted = torch.max(outputs, 1)
-                
                 test_correct += (predicted == labels).sum().item()
-                
         return test_correct / test_total
     def get_structure(self):
         net_bit_weights = self.net.get_weights()
@@ -164,10 +158,7 @@ class TrainTestInterface(object):
             if not (len(net_structure_info[i]['Outputindex']) == 1 and net_structure_info[i]['Outputindex'][0] == 1):
                 # TODO: current version: each layer contains only one output index
                 raise Exception('duplicate output')
-            #if net_structure_info[i]['type'] in ['conv', 'pooling', 'element_sum', 'concat','fc']:
-            #linqiushi modified
-            if net_structure_info[i]['type'] in ['conv', 'pooling', 'element_sum', 'concat','fc','element_multiply']:
-            #linqiushi above
+            if net_structure_info[i]['type'] in ['conv', 'pooling', 'element_sum', 'concat','fc']:
                 absolute_index[i] = absolute_count
                 absolute_count = absolute_count + 1
             else:
@@ -176,10 +167,7 @@ class TrainTestInterface(object):
                 absolute_index[i] = absolute_index[i + net_structure_info[i]['Inputindex'][0]]
         graph = list()
         for i in range(len(net_structure_info)):
-            #if net_structure_info[i]['type'] in ['conv', 'pooling', 'element_sum', 'concat', 'fc']:
-            #linqiushi modified
-            if net_structure_info[i]['type'] in ['conv', 'pooling', 'element_sum', 'concat', 'fc','element_multiply']:
-            #linqiushi above
+            if net_structure_info[i]['type'] in ['conv', 'pooling', 'element_sum', 'concat', 'fc']:
                 # layer num, layer type: need to be computed on PIM, e.g., conv, fc, pooling, element_sum
                 layer_num = absolute_index[i]
                 layer_type = net_structure_info[i]['type']
@@ -188,10 +176,7 @@ class TrainTestInterface(object):
                 # get the layer's output index
                 layer_output = list()
                 for tmp_i in range(len(net_structure_info)):
-                    #if net_structure_info[tmp_i]['type'] in ['conv', 'pooling', 'element_sum','concat', 'fc']:
-                    #linqiushi modified
-                    if net_structure_info[tmp_i]['type'] in ['conv', 'pooling', 'element_sum','concat', 'fc','element_multiply']:
-                    #linqiushi above
+                    if net_structure_info[tmp_i]['type'] in ['conv', 'pooling', 'element_sum','concat', 'fc']:
                         tmp_layer_num = absolute_index[tmp_i]
                         tmp_layer_input = list(map(lambda x: (absolute_index[tmp_i + x] if tmp_i + x != -1 else -1), net_structure_info[tmp_i]['Inputindex']))
                         if layer_num in tmp_layer_input:
@@ -208,10 +193,7 @@ class TrainTestInterface(object):
             layer_structure_info['Outputindex'] = list(map(lambda x: x - graph[layer_count][0], graph[layer_count][3]))
             # add for element_sum and pooling
             if layer_bit_weights == None:
-                #if layer_structure_info['type'] in ['element_sum', 'pooling']:
-                #linqiushi modified
-                if layer_structure_info['type'] in ['element_sum', 'pooling','element_multiply']:
-                #linqiushi above
+                if layer_structure_info['type'] in ['element_sum', 'pooling']:
                     net_array.append([(layer_structure_info, None)])
                 continue
             assert len(layer_bit_weights.keys()) == layer_structure_info['row_split_num'] * layer_structure_info['weight_bit_split_part'] * self.hardware_config['xbar_polarity']
